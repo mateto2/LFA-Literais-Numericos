@@ -89,7 +89,7 @@ Além destas, o grupo inclui pelo menos **20 palavras próprias** (10 aceitas e 
 
 - [x] README
 - [x] Implementação do AFD (`src/automato.py`): 32/32 testes OK
-- [ ] Palavras de teste e script automático (`testes/`)
-- [ ] Diagrama (`docs/diagrama.png`)
-- [ ] Relatório com 5-tupla, tabela de transição e ER equivalente (`docs/relatorio.pdf`)
+- [x] Palavras de teste e script automático (`testes/`)
+- [x] Diagrama (`docs/diagrama.png`)
+- [x] Relatório com 5-tupla, tabela de transição e ER equivalente (`docs/relatorio.pdf`)
 - [ ] _Opcional:_ hexadecimais no formato `0x1F`
