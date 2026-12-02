@@ -1,0 +1,43 @@
+# Palavras de teste - Tema 3: Literais numéricos
+# Formato (separado por ponto e vírgula, o alfabeto não tem ';'):
+#   esperado;palavra;tipo;origem;observação
+# esperado: aceita | rejeita        tipo: inteiro | decimal | expoente (vazio se rejeita)
+# <vazia> representa a palavra vazia (ε). Linhas com # são comentários.
+
+# ---- 12 obrigatórias do enunciado ----
+aceita;42;inteiro;enunciado;inteiro simples
+aceita;-0.5;decimal;enunciado;sinal negativo + decimal
+aceita;+3.14;decimal;enunciado;sinal positivo + decimal
+aceita;6.02e23;expoente;enunciado;decimal com expoente
+aceita;1E-9;expoente;enunciado;E maiúsculo e sinal no expoente
+rejeita;007;;enunciado;zeros a esquerda
+rejeita;3.;;enunciado;ponto sem dígito depois
+rejeita;.5;;enunciado;sem parte inteira
+rejeita;1e;;enunciado;expoente sem dígito
+rejeita;--1;;enunciado;dois sinais
+rejeita;1.2.3;;enunciado;dois pontos
+aceita;0;inteiro;enunciado;zero sozinho
+
+# ---- 10 próprias que devem ser ACEITAS ----
+aceita;5;inteiro;proprio;um dígito de 1 a 9
+aceita;-7;inteiro;proprio;sinal negativo + inteiro
+aceita;+0;inteiro;proprio;sinal + zero
+aceita;100;inteiro;proprio;zeros depois do primeiro dígito são permitidos
+aceita;9999999999;inteiro;proprio;inteiro longo (sem limite de tamanho)
+aceita;0.0;decimal;proprio;zero com parte decimal
+aceita;10.01;decimal;proprio;decimal com zeros no meio
+aceita;1e0;expoente;proprio;expoente mínimo, sem ponto
+aceita;0e+5;expoente;proprio;zero com expoente de sinal +
+aceita;-12.50e+8;expoente;proprio;todas as partes juntas
+
+# ---- 10 próprias que devem ser REJEITADAS ----
+rejeita;<vazia>;;proprio;palavra vazia
+rejeita;+;;proprio;só o sinal
+rejeita;00;;proprio;menor palavra com zero a esquerda
+rejeita;-01;;proprio;zero a esquerda depois do sinal
+rejeita;0.;;proprio;um símbolo a menos (falta dígito decimal)
+rejeita;1e+;;proprio;um símbolo a menos (falta dígito no expoente)
+rejeita;1e5.5;;proprio;um símbolo a mais (ponto no expoente)
+rejeita;+-1;;proprio;dois sinais diferentes
+rejeita;1,5;;proprio;símbolo fora do alfabeto (vírgula)
+rejeita;e5;;proprio;expoente sem parte inteira
