@@ -8,11 +8,8 @@ Todo compilador começa reconhecendo números. Este projeto implementa um **AFD*
 
 ## Integrantes
 
-| Nome | Matrícula |
-|------|-----------|
-| _a preencher_ | |
-| _a preencher_ | |
-| _a preencher_ | |
+- Matheus Amaral
+- Tasso Tanouss
 
 ## A linguagem
 
@@ -28,8 +25,8 @@ Uma palavra é aceita quando segue, nesta ordem:
 Para cada palavra o programa mostra:
 
 - **aceita** ou **rejeita**;
-- o **tipo** do literal aceito: `inteiro`, `decimal` ou `com expoente`;
-- o **caminho de estados** percorrido (ex.: `q0 → q1 → q3 → q4`).
+- o **tipo** do literal aceito: `inteiro`, `decimal` ou `expoente` (com expoente);
+- o **caminho de estados** percorrido (ex.: `-0.5` → `q0 → q1 → q2 → q4 → q5`).
 
 Símbolo fora do alfabeto ou transição inexistente leva ao **estado de erro (poço)**, que está explícito no código.
 
@@ -37,22 +34,23 @@ Símbolo fora do alfabeto ou transição inexistente leva ao **estado de erro (p
 
 > Linguagem: **Python 3.10+** (sem dependências externas).
 
-Classificar palavras digitadas (uma por linha, `Ctrl+D` / `Ctrl+Z` para encerrar):
+Mostrar a tabela de transição e classificar números digitados (um por linha; `Ctrl+Z` + Enter no Windows ou `Ctrl+D` no Linux para sair):
 
 ```bash
-python src/literais.py
+python src/automato.py
 ```
 
-Classificar as palavras de um arquivo:
+Classificar os números de um arquivo (um por linha):
 
 ```bash
-python src/literais.py testes/palavras.txt
+python src/automato.py numeros.txt
 ```
 
-Rodar todos os testes (mostra esperado × obtido × se bateu):
+Rodar todos os testes (mostra esperado × obtido × se bateu; `-v` mostra também o caminho de estados):
 
 ```bash
 python testes/rodar_testes.py
+python testes/rodar_testes.py -v
 ```
 
 ## Estrutura
@@ -60,8 +58,9 @@ python testes/rodar_testes.py
 ```
 LFA-Literais-Numericos/
   README.md            como compilar e rodar
-  src/                 o código do autômato (estados, Σ, δ, q0, F e poço explícitos)
-  testes/              palavras de teste e o script que roda todas de uma vez
+  src/automato.py      o autômato (estados, Σ, δ, q0, F e poço qe explícitos)
+  testes/palavras.txt  palavras de teste (12 obrigatórias + 20 do grupo)
+  testes/rodar_testes.py  script que roda todas de uma vez
   docs/relatorio.pdf   relatório (4 a 8 páginas)
   docs/diagrama.png    diagrama do autômato
 ```
@@ -89,8 +88,8 @@ Além destas, o grupo inclui pelo menos **20 palavras próprias** (10 aceitas e 
 ## Andamento
 
 - [x] README
-- [ ] Modelagem dos estados e diagrama (`docs/diagrama.png`)
-- [ ] Implementação do AFD (`src/`)
+- [x] Implementação do AFD (`src/automato.py`): 32/32 testes OK
 - [ ] Palavras de teste e script automático (`testes/`)
+- [ ] Diagrama (`docs/diagrama.png`)
 - [ ] Relatório com 5-tupla, tabela de transição e ER equivalente (`docs/relatorio.pdf`)
 - [ ] _Opcional:_ hexadecimais no formato `0x1F`
