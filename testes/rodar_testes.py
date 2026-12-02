@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
 """
-Roda todas as palavras de testes/palavras.txt no autômato e mostra,
-para cada uma: esperado, obtido e se bateu (OK / ERRO).
+Roda todas as palavras de testes/palavras.txt no autômato de src/automato.py
+e mostra, para cada uma: esperado, obtido e se bateu (OK / ERRO).
 
 Uso (a partir da raiz do projeto ou de qualquer pasta):
-    python testes/rodar_testes.py            # testa o código de src/
+    python testes/rodar_testes.py            # roda todos os testes
     python testes/rodar_testes.py -v         # mostra também o caminho de estados
-    python testes/rodar_testes.py --ref      # testa o AFD de referência (valida o palavras.txt)
 
-CONTRATO com o código de src/  (ajuste as 2 constantes abaixo se o nome for outro):
-    src/automato.py  deve ter  reconhecer(palavra: str)  que retorna
-        (aceita: bool, caminho: list[str], tipo: str | None)
+src/automato.py tem a função reconhecer(palavra), que retorna
+    (aceita: bool, caminho: list[str], tipo: str | None)
     - tipo: "inteiro", "decimal" ou "expoente" (se aceita; None se rejeita)
-    - também são aceitos: apenas bool, ou dict com chaves aceita/caminho/tipo.
 O código de teste não usa expressões regulares.
 """
 import importlib
@@ -46,17 +43,14 @@ def carregar_palavras(caminho=ARQUIVO_PALAVRAS):
     return casos
 
 
-def obter_reconhecedor(usar_ref):
-    if usar_ref:
-        sys.path.insert(0, AQUI)
-        return importlib.import_module("afd_referencia").reconhecer
+def obter_reconhecedor():
     sys.path.insert(0, os.path.join(RAIZ, "src"))
     try:
         modulo = importlib.import_module(MODULO)
         return getattr(modulo, FUNCAO)
     except (ImportError, AttributeError) as erro:
         sys.exit(f"Não consegui carregar src/{MODULO}.py::{FUNCAO}() ({erro}).\n"
-                 f"Ajuste MODULO/FUNCAO no topo de rodar_testes.py ou use --ref.")
+                 f"Confira se o arquivo src/{MODULO}.py existe.")
 
 
 def normalizar(resultado):
@@ -78,7 +72,7 @@ def normalizar(resultado):
 
 def main():
     verboso = "-v" in sys.argv
-    reconhecer = obter_reconhecedor("--ref" in sys.argv)
+    reconhecer = obter_reconhecedor()
     casos = carregar_palavras()
 
     print(f"{'#':>2}  {'palavra':<14} {'esperado':<9} {'obtido':<9} {'tipo':<10} resultado")
